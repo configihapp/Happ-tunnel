@@ -2,331 +2,646 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🌞 До лета 2027! 🌊</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="Ключики Хапп — VPN-подписки Wi-Fi и LTE для Incy и Happ.">
+<title>Ключики Хапп — VPN-подписки</title>
+
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  color-scheme: dark;
+  --bg: #06101e;
+  --panel: rgba(13,28,48,.78);
+  --panel2: rgba(19,43,69,.82);
+  --text: #eff8ff;
+  --muted: #a9bfd5;
+  --blue: #69baff;
+  --cyan: #68f0df;
+  --line: rgba(123,185,232,.22);
+}
 
-  body {
-    min-height: 100vh;
-    background: linear-gradient(180deg, #FFD93D 0%, #FF9F45 25%, #FF6B6B 45%, #4ECDC4 70%, #1A759F 100%);
-    font-family: 'Segoe UI', Verdana, sans-serif;
-    overflow-x: hidden;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  color: var(--text);
+  line-height: 1.6;
+  background:
+    radial-gradient(ellipse at 12% 8%,#174b83 0,transparent 35%),
+    radial-gradient(ellipse at 88% 18%,#46246f 0,transparent 32%),
+    radial-gradient(ellipse at 50% 88%,#075b67 0,transparent 38%),
+    linear-gradient(145deg,#07152a,#102746 52%,#10172f);
+  background-attachment: fixed;
+}
+
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: .22;
+  background-image:
+    linear-gradient(rgba(135,205,255,.13) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(135,205,255,.13) 1px,transparent 1px);
+  background-size: 54px 54px;
+  mask-image: linear-gradient(to bottom,black,transparent 85%);
+}
+
+#snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.wrap {
+  width: min(980px,92%);
+  margin: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 0;
+}
+
+.brand {
+  font-weight: 850;
+  letter-spacing: .3px;
+  font-size: 19px;
+  text-shadow: 0 0 22px #55bfff55;
+}
+
+.share {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  text-decoration: none;
+  color: #061522;
+  background: linear-gradient(115deg,#83f7e5,#7bc8ff 55%,#b5a1ff);
+  font-weight: 800;
+  padding: 11px 16px;
+  border-radius: 13px;
+  box-shadow: 0 6px 26px #56cfff38;
+  transition: .2s;
+}
+
+.share:hover,.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.hero {
+  text-align: center;
+  padding: 62px 0 35px;
+  position: relative;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #a8e8ff;
+  border: 1px solid #6abce755;
+  background: linear-gradient(110deg,#12496cbb,#34285fbb);
+  border-radius: 99px;
+  padding: 7px 13px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.pulse {
+  width: 7px;
+  height: 7px;
+  background: #67f4d7;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #67f4d7;
+}
+
+.hero h1 {
+  font-size: clamp(38px,7vw,66px);
+  line-height: 1.04;
+  letter-spacing: -2px;
+  margin: 0 0 17px;
+  font-weight: 900;
+  background: linear-gradient(100deg,#ffffff 8%,#80eaff 36%,#9c91ff 68%,#73f5d0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 10px 45px #54baff18;
+}
+
+.hero p {
+  color: var(--muted);
+  margin: 0 auto;
+  max-width: 640px;
+  font-size: 16px;
+}
+
+.tech-words {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 27px auto 0;
+  max-width: 750px;
+}
+
+.tech-words span {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #b8d7ec;
+  border: 1px solid #77bde52a;
+  background: #0a1d31a8;
+  border-radius: 8px;
+  padding: 7px 10px;
+  box-shadow: inset 0 0 18px #65caff08;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px;
+  margin: 24px 0;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg,rgba(28,66,105,.91),rgba(22,39,76,.88) 58%,rgba(24,62,76,.86));
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(126,196,255,.34);
+  border-radius: 22px;
+  padding: 23px;
+  box-shadow: 0 18px 55px #0004,0 0 24px #398bff12,inset 0 1px 0 #ffffff16;
+  transition: transform .25s,border-color .25s,box-shadow .25s;
+}
+
+.card:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg,transparent,#80dcff,#c29aff,#68f0df,transparent);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #72caff77;
+  box-shadow: 0 22px 60px #0005,0 0 28px #46baff12;
+}
+
+.card h2 {
+  margin: 0 0 5px;
+  font-size: 23px;
+}
+
+.sub {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 18px;
+}
+
+.url {
+  font-size: 12px;
+  color: #b9d4e9;
+  background: #071525;
+  border: 1px solid #6baed52a;
+  border-radius: 11px;
+  padding: 12px;
+  overflow-wrap: anywhere;
+  margin: 14px 0 16px;
+}
+
+.btn {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 15px;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  transition: .2s;
+}
+
+.primary {
+  background: linear-gradient(110deg,#70d8ff,#8e9bff 52%,#72f2d5);
+  color: #061522;
+  box-shadow: 0 7px 22px #4bc7ec28;
+}
+
+.secondary {
+  background: #263a56;
+  color: var(--text);
+  border: 1px solid #3a5273;
+}
+
+.full {
+  width: 100%;
+}
+
+.section {
+  margin: 44px 0;
+}
+
+.section>h2 {
+  font-size: 27px;
+  letter-spacing: -.5px;
+  margin: 0 0 17px;
+}
+
+.apps {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px;
+}
+
+.app-links {
+  display: grid;
+  gap: 10px;
+  margin-top: 17px;
+}
+
+.app-links a {
+  color: var(--text);
+  text-decoration: none;
+  background: linear-gradient(110deg,#0b2844dd,#1d2850bb);
+  border: 1px solid rgba(124,190,255,.27);
+  padding: 12px 14px;
+  border-radius: 12px;
+  transition: .2s;
+}
+
+.app-links a:hover {
+  border-color: #78d5ff88;
+  background: #102b43;
+  transform: translateX(3px);
+}
+
+.steps {
+  counter-reset: step;
+  display: grid;
+  gap: 12px;
+}
+
+.step {
+  display: flex;
+  gap: 14px;
+  background: var(--panel);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+  padding: 16px;
+  border-radius: 15px;
+}
+
+.num {
+  flex: 0 0 32px;
+  height: 32px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg,#367bd0,#805bd4 55%,#1aa99f);
+  color: #eaffff;
+  font-weight: 900;
+  box-shadow: 0 4px 15px #26b7c633;
+}
+
+.step p {
+  margin: 0;
+  color: #d6e7f5;
+}
+
+.note {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 14px;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 28px 0 38px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #dffff8;
+  color: #09221e;
+  padding: 11px 17px;
+  border-radius: 12px;
+  font-weight: 800;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+  z-index: 10;
+  box-shadow: 0 8px 30px #0005;
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+@media(max-width:650px) {
+  .grid,.apps {
+    grid-template-columns: 1fr;
   }
 
-  /* Солнце */
-  .sun {
-    position: absolute;
-    top: 40px;
-    right: 40px;
-    width: 120px;
-    height: 120px;
-    background: radial-gradient(circle, #FFF176 0%, #FFD93D 60%, #FFB300 100%);
-    border-radius: 50%;
-    box-shadow: 0 0 80px 30px rgba(255, 215, 61, 0.6);
-    animation: pulse 3s ease-in-out infinite;
-    z-index: 0;
-  }
-  @keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.08); }
+  .top {
+    padding: 16px 0;
   }
 
-  /* Облака */
-  .cloud {
-    position: absolute;
-    background: rgba(255,255,255,0.85);
-    border-radius: 50px;
-    z-index: 1;
-    animation: float 20s linear infinite;
-  }
-  .cloud::before, .cloud::after {
-    content: '';
-    position: absolute;
-    background: rgba(255,255,255,0.85);
-    border-radius: 50%;
-  }
-  .cloud1 { width: 100px; height: 40px; top: 15%; left: -150px; animation-duration: 25s; }
-  .cloud1::before { width: 50px; height: 50px; top: -20px; left: 15px; }
-  .cloud1::after { width: 60px; height: 60px; top: -25px; left: 45px; }
-  .cloud2 { width: 80px; height: 30px; top: 30%; left: -120px; animation-duration: 32s; animation-delay: -10s; }
-  .cloud2::before { width: 40px; height: 40px; top: -15px; left: 10px; }
-  .cloud2::after { width: 45px; height: 45px; top: -18px; left: 35px; }
-  .cloud3 { width: 70px; height: 28px; top: 8%; left: -100px; animation-duration: 40s; animation-delay: -20s; }
-  .cloud3::before { width: 35px; height: 35px; top: -12px; left: 8px; }
-  .cloud3::after { width: 38px; height: 38px; top: -15px; left: 30px; }
-
-  @keyframes float {
-    from { transform: translateX(0); }
-    to { transform: translateX(120vw); }
+  .hero {
+    padding: 43px 0 27px;
   }
 
-  /* Пальмы */
-  .palm {
-    position: absolute;
-    bottom: 0;
-    font-size: 90px;
-    z-index: 1;
-    filter: drop-shadow(0 5px 5px rgba(0,0,0,0.2));
-    animation: sway 4s ease-in-out infinite;
-  }
-  .palm-left { left: 2%; bottom: -10px; }
-  .palm-right { right: 3%; bottom: -10px; animation-delay: 1s; transform: scaleX(-1); }
-  @keyframes sway {
-    0%, 100% { transform: rotate(-3deg); }
-    50% { transform: rotate(3deg); }
-  }
-  .palm-right { animation-name: swayRight; }
-  @keyframes swayRight {
-    0%, 100% { transform: scaleX(-1) rotate(-3deg); }
-    50% { transform: scaleX(-1) rotate(3deg); }
+  .hero h1 {
+    letter-spacing: -1.3px;
   }
 
-  /* Волны внизу */
-  .waves {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 120px;
-    z-index: 1;
-    overflow: hidden;
-  }
-  .wave {
-    position: absolute;
-    bottom: 0;
-    width: 200%;
-    height: 100px;
-    background: rgba(255,255,255,0.3);
-    border-radius: 45%;
-    animation: wave 8s linear infinite;
-  }
-  .wave2 {
-    background: rgba(255,255,255,0.2);
-    animation-duration: 12s;
-    animation-direction: reverse;
-    bottom: -10px;
-  }
-  @keyframes wave {
-    from { transform: translateX(0) rotate(0deg); }
-    to { transform: translateX(-50%) rotate(0deg); }
+  .card {
+    padding: 19px;
   }
 
-  /* Контент */
-  .container {
-    position: relative;
-    z-index: 5;
-    text-align: center;
-    background: rgba(255, 255, 255, 0.18);
-    backdrop-filter: blur(10px);
-    border-radius: 30px;
-    padding: 40px 30px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
-    border: 2px solid rgba(255,255,255,0.4);
-    max-width: 700px;
-    width: 100%;
+  .section {
+    margin: 34px 0;
   }
+}
 
-  h1 {
-    font-size: clamp(28px, 5vw, 48px);
-    color: #fff;
-    text-shadow: 2px 3px 10px rgba(0,0,0,0.25);
-    margin-bottom: 10px;
-    animation: bounce 2s ease-in-out infinite;
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    scroll-behavior: auto!important;
+    transition: none!important;
   }
-  @keyframes bounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-  }
-
-  .subtitle {
-    color: #fff;
-    font-size: clamp(14px, 2.5vw, 18px);
-    margin-bottom: 30px;
-    opacity: 0.95;
-    text-shadow: 1px 1px 5px rgba(0,0,0,0.2);
-  }
-
-  .countdown {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin-bottom: 30px;
-  }
-
-  .time-box {
-    background: rgba(255, 255, 255, 0.95);
-    border-radius: 20px;
-    padding: 20px 15px;
-    min-width: 90px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-    transition: transform 0.3s;
-  }
-  .time-box:hover {
-    transform: translateY(-5px) scale(1.05);
-  }
-
-  .time-value {
-    font-size: clamp(32px, 6vw, 48px);
-    font-weight: 800;
-    background: linear-gradient(135deg, #FF6B6B, #FFB300);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    line-height: 1;
-  }
-
-  .time-label {
-    font-size: 13px;
-    color: #555;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-top: 8px;
-    font-weight: 600;
-  }
-
-  .emoji-row {
-    font-size: 40px;
-    margin-bottom: 20px;
-    animation: wiggle 3s ease-in-out infinite;
-  }
-  @keyframes wiggle {
-    0%, 100% { transform: rotate(-2deg); }
-    50% { transform: rotate(2deg); }
-  }
-
-  .fun-fact {
-    color: #fff;
-    font-size: 15px;
-    background: rgba(255,255,255,0.2);
-    padding: 12px 20px;
-    border-radius: 15px;
-    display: inline-block;
-    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
-  }
-
-  .progress-container {
-    width: 100%;
-    height: 14px;
-    background: rgba(255,255,255,0.3);
-    border-radius: 10px;
-    margin: 20px 0;
-    overflow: hidden;
-  }
-  .progress-bar {
-    height: 100%;
-    background: linear-gradient(90deg, #FFD93D, #FF6B6B, #4ECDC4);
-    border-radius: 10px;
-    transition: width 1s ease;
-    box-shadow: 0 0 10px rgba(255,255,255,0.5);
-  }
-
-  @media (max-width: 480px) {
-    .time-box { min-width: 70px; padding: 15px 10px; }
-    .palm { font-size: 60px; }
-  }
+}
 </style>
 </head>
+
 <body>
 
-  <div class="sun"></div>
-  <div class="cloud cloud1"></div>
-  <div class="cloud cloud2"></div>
-  <div class="cloud cloud3"></div>
-  <div class="palm palm-left">🌴</div>
-  <div class="palm palm-right">🌴</div>
+<canvas id="snow" aria-hidden="true"></canvas>
 
-  <div class="container">
-    <div class="emoji-row">🌞🍉🕶️🏖️🍦</div>
-    <h1>До лета 2027 осталось:</h1>
-    <p class="subtitle">Отсчёт до 1 июня 2027 — готовь купальник заранее!</p>
+<header class="wrap top">
+  <div class="brand">🔑 Ключики Хапп</div>
+  <a class="share" href="https://t.me/ConfigiHapp" target="_blank" rel="noopener">↗ Поделиться</a>
+</header>
 
-    <div class="countdown">
-      <div class="time-box">
-        <div class="time-value" id="days">--</div>
-        <div class="time-label">дней</div>
-      </div>
-      <div class="time-box">
-        <div class="time-value" id="hours">--</div>
-        <div class="time-label">часов</div>
-      </div>
-      <div class="time-box">
-        <div class="time-value" id="minutes">--</div>
-        <div class="time-label">минут</div>
-      </div>
-      <div class="time-box">
-        <div class="time-value" id="seconds">--</div>
-        <div class="time-label">секунд</div>
-      </div>
-    </div>
+<main class="wrap">
 
-    <div class="progress-container">
-      <div class="progress-bar" id="progressBar" style="width: 0%"></div>
-    </div>
-
-    <div class="fun-fact" id="funFact">Загружаем солнечное настроение... ☀️</div>
+<section class="hero">
+  <div class="eyebrow">
+    <span class="pulse"></span>
+    SECURE CONNECTION · ONLINE
   </div>
 
-  <div class="waves">
-    <div class="wave"></div>
-    <div class="wave wave2"></div>
+  <h1>VPN-подписки</h1>
+
+  <p>
+    Подключайся к сети с помощью актуальных подписок для Incy и Happ.
+    Выбери нужный вариант и добавь его в приложение.
+  </p>
+
+  <div class="tech-words" aria-label="Технологии">
+    <span>Proxy Internet</span>
+    <span>Security</span>
+    <span>Encrypted Connection</span>
+    <span>Fast Connection</span>
+    <span>Private Network</span>
   </div>
+</section>
+
+<section class="grid" aria-label="Подписки">
+
+  <article class="card">
+    <h2>📡 Wi‑Fi</h2>
+    <p class="sub">Подписка для Wi‑Fi сети</p>
+
+    <div class="url">
+      https://gist.githubusercontent.com/configihapp/ee2ec1cfed77056cf87ad627bd149227/raw/74e4d408724cdddebdc119a2a59c7c034af88d3b/@ConfigiHapp.txt
+    </div>
+
+    <button class="btn primary full"
+      onclick="copyText('https://gist.githubusercontent.com/configihapp/ee2ec1cfed77056cf87ad627bd149227/raw/74e4d408724cdddebdc119a2a59c7c034af88d3b/@ConfigiHapp.txt')">
+      ⧉ Скопировать подписку
+    </button>
+  </article>
+
+  <article class="card">
+    <h2>📶 LTE</h2>
+    <p class="sub">Подписка для мобильного интернета</p>
+
+    <div class="url">
+      https://gist.githubusercontent.com/configihapp/4847acc7b4bb40a96fcb7cdba4090b01/raw/bbb1e448cab1d6bcccba280929d3cc262853c8ca/@ConfigiHapp%2523LTE.txt
+    </div>
+
+    <button class="btn primary full"
+      onclick="copyText('https://gist.githubusercontent.com/configihapp/4847acc7b4bb40a96fcb7cdba4090b01/raw/bbb1e448cab1d6bcccba280929d3cc262853c8ca/@ConfigiHapp%2523LTE.txt')">
+      ⧉ Скопировать подписку
+    </button>
+  </article>
+
+</section>
+
+<section class="section">
+  <h2>📲 Скачать VPN-клиенты</h2>
+
+  <div class="apps">
+
+    <article class="card">
+      <h2>Incy</h2>
+      <p class="sub">VPN-клиент</p>
+
+      <div class="app-links">
+        <a href="https://play.google.com/store/apps/details?id=llc.itdev.incy" target="_blank" rel="noopener">
+          📱 Google Play — Android ↗
+        </a>
+
+        <a href="https://apps.apple.com/app/id650428721" target="_blank" rel="noopener">
+          🍎 App Store — iPhone ↗
+        </a>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2>Happ — Proxy Utility</h2>
+      <p class="sub">VPN-клиент</p>
+
+      <div class="app-links">
+        <a href="https://apps.apple.com/app/id6504287215" target="_blank" rel="noopener">
+          🍎 App Store — iPhone ↗
+        </a>
+
+        <a href="https://github.com/Happ-proxy/happ-ios" target="_blank" rel="noopener">
+          💻 GitHub ↗
+        </a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="section">
+  <h2>📖 Как добавить подписку</h2>
+
+  <div class="steps">
+
+    <div class="step">
+      <span class="num">1</span>
+      <p>Установи <b>Incy</b> или <b>Happ</b> по ссылкам выше и открой приложение.</p>
+    </div>
+
+    <div class="step">
+      <span class="num">2</span>
+      <p>На этой странице выбери <b>Wi‑Fi</b> или <b>LTE</b> и нажми «Скопировать подписку».</p>
+    </div>
+
+    <div class="step">
+      <span class="num">3</span>
+      <p>В приложении найди добавление конфигурации или подписки по ссылке. Обычно это кнопка «+» или пункт «Добавить подписку».</p>
+    </div>
+
+    <div class="step">
+      <span class="num">4</span>
+      <p>Выбери добавление из буфера обмена, либо вставь скопированную ссылку в поле URL, затем подтверди добавление.</p>
+    </div>
+
+    <div class="step">
+      <span class="num">5</span>
+      <p>Обнови список серверов, выбери подходящий профиль и подключись.</p>
+    </div>
+
+  </div>
+
+  <p class="note">
+    Названия пунктов меню могут немного отличаться в зависимости от версии приложения.
+    Используй подписки только в соответствии с правилами своей сети и местного законодательства.
+  </p>
+</section>
+
+</main>
+
+<footer class="wrap">
+  Ключики Хапп ·
+  <a href="https://t.me/ConfigiHapp" style="color:#9bcaff">
+    Наш Telegram-канал
+  </a>
+</footer>
+
+<div class="toast" id="toast" role="status">
+  Ссылка скопирована!
+</div>
 
 <script>
-  const targetDate = new Date('2027-06-01T00:00:00');
-  const startDate = new Date('2026-09-08T00:00:00'); // условная точка старта для прогресс-бара
-
-  const funFacts = [
-    "🍦 Каждая прожитая секунда — на шаг ближе к мороженому на пляже!",
-    "🏖️ Скоро можно будет закапывать ноги в тёплый песок.",
-    "🌊 Волны уже репетируют свой летний плеск где-то там.",
-    "🍉 Арбузы готовятся стать сочнее к твоему приезду на пляж.",
-    "😎 Солнцезащитные очки скучают по твоему лицу.",
-    "🎵 Летний плейлист копит хиты специально для тебя."
-  ];
-
-  function updateCountdown() {
-    const now = new Date();
-    const diff = targetDate - now;
-
-    if (diff <= 0) {
-      document.getElementById('days').textContent = '0';
-      document.getElementById('hours').textContent = '0';
-      document.getElementById('minutes').textContent = '0';
-      document.getElementById('seconds').textContent = '0';
-      document.getElementById('funFact').textContent = '🎉 ЛЕТО НАСТУПИЛО! Беги на пляж! 🏖️';
-      return;
-    }
-
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((diff / (1000 * 60)) % 60);
-    const seconds = Math.floor((diff / 1000) % 60);
-
-    document.getElementById('days').textContent = days;
-    document.getElementById('hours').textContent = hours;
-    document.getElementById('minutes').textContent = minutes;
-    document.getElementById('seconds').textContent = seconds;
-
-    const totalSpan = targetDate - startDate;
-    const elapsed = now - startDate;
-    const percent = Math.min(100, Math.max(0, (elapsed / totalSpan) * 100));
-    document.getElementById('progressBar').style.width = percent + '%';
-
-    const factIndex = Math.floor(days / 7) % funFacts.length;
-    document.getElementById('funFact').textContent = funFacts[factIndex];
+async function copyText(value) {
+  try {
+    await navigator.clipboard.writeText(value);
+  } catch(e) {
+    const t = document.createElement('textarea');
+    t.value = value;
+   
+    document.body.appendChild(t);
+    t.select();
+    document.execCommand('copy');
+    t.remove();
   }
 
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+
+  setTimeout(() => {
+    toast.classList.remove('show');
+  }, 1800);
+}
+
+// Lightweight snowfall animation
+// Respects reduced-motion settings.
+
+(function() {
+  const canvas = document.getElementById('snow');
+  const ctx = canvas.getContext('2d');
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  let w = 0;
+  let h = 0;
+  let flakes = [];
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    w = window.innerWidth;
+    h = window.innerHeight;
+
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const count = Math.min(105, Math.max(35, Math.floor(w / 11)));
+
+    flakes = Array.from({length: count}, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 2.2 + .55,
+      s: Math.random() * .75 + .35,
+      drift: (Math.random() - .5) * .45,
+      a: Math.random() * .55 + .2
+    }));
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+
+    for (const f of flakes) {
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(218,241,255,${f.a})`;
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+
+      f.y += f.s;
+      f.x += f.drift + Math.sin(f.y * .012) * .18;
+
+      if (f.y > h + 5) {
+        f.y = -6;
+        f.x = Math.random() * w;
+      }
+
+      if (f.x > w + 5) f.x = -5;
+      if (f.x < -5) f.x = w + 5;
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  resize();
+  window.addEventListener('resize', resize, {passive: true});
+  draw();
+})();
 </script>
 
 </body>
-      </html>
+                                                                                   </html>
